@@ -6,12 +6,19 @@ namespace EconomyService.Services
     {
         Task<ApiResponse<WalletDto>> GetWalletAsync(string playerId);
 
-        Task<ApiResponse<WalletDto>> CreditAsync(string playerId, CreditRequest request);
+        Task<ApiResponse<WalletDto>> CreditAsync(
+            string playerId,
+            CreditRequest request);
 
-        Task<ApiResponse<WalletDto>> PurchaseAsync(string playerId, PurchaseRequest request);
+        Task<ApiResponse<WalletDto>> PurchaseAsync(
+            string playerId,
+            PurchaseRequest request);
 
-        Task<ApiResponse<WalletDto>> ClaimRewardAsync(string playerId, ClaimRewardRequest request);
+        Task<ApiResponse<WalletDto>> ClaimRewardAsync(
+            string playerId,
+            ClaimRewardRequest request);
 
-        Task<ApiResponse<List<TransactionDto>>> GetTransactionsAsync(string playerId);
+        Task<ApiResponse<List<TransactionDto>>> GetTransactionsAsync(
+            string playerId);
     }
 }
