@@ -1,0 +1,35 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: economyservice-postgres
+    environment:
+      POSTGRES_DB: WalletDB
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d WalletDB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  economyservice:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: economyservice-api
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: 8080
+      ConnectionStrings__DefaultConnection: "Host=postgres;Port=5432;Database=WalletDB;Username=postgres;Password=postgres"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres_data:

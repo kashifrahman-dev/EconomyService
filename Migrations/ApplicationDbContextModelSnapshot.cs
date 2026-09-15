@@ -48,7 +48,7 @@ namespace EconomyService.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Transactions");
+                    b.ToTable("Transactions", (string)null);
                 });
 
             modelBuilder.Entity("EconomyService.Models.User", b =>
@@ -80,7 +80,7 @@ namespace EconomyService.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Users");
+                    b.ToTable("Users", (string)null);
                 });
 
             modelBuilder.Entity("EconomyService.Models.Wallet", b =>
@@ -106,7 +106,7 @@ namespace EconomyService.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Wallets");
+                    b.ToTable("Wallets", (string)null);
                 });
 
             modelBuilder.Entity("EconomyService.Models.Wallet", b =>
